@@ -1,0 +1,28 @@
+<?php
+
+require_once '../chirpe/config/Database.php';
+require_once '../chirpe/app/models/ChirpModel.php';
+require_once '../chirpe/services/ChirpService.php';
+
+
+class ChirpController{
+    private ChirpService $service;
+    public function __construct()
+    {
+        $db = new Database('root','');
+        $this->service =  new ChirpService($db);
+    }
+
+
+
+    public function createChirp(){
+        $user_id = $_POST['user_id'] ?? ' ';
+        $body = $_POST['body'] ?? ' ';
+
+        $chirpModel = new ChirpModel();
+
+        $this->service->createChirp($chirpModel,$user_id,$body);
+
+
+    }
+}
